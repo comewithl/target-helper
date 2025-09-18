@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骑士之征 - AI目标达成平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 页面内容将通过JavaScript动态加载 -->
+        <div id="login-page" class="page active">
+            <div class="medieval-frame">
+                <div class="login-container">
+                    <div class="coat-of-arms">
+                        <div class="shield">
+                            <div class="crown">👑</div>
+                            <div class="motto">目标征服者</div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="medieval-title">骑士之征</h1>
+                    <p class="subtitle">踏上达成目标的英雄之旅</p>
+                    
+                    <form class="medieval-form">
+                        <div class="input-group">
+                            <label class="medieval-label">骑士之名</label>
+                            <input type="text" class="medieval-input" placeholder="输入您的用户名" required>
+                            <div class="input-decoration"></div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="medieval-label">秘密符文</label>
+                            <input type="password" class="medieval-input" placeholder="输入您的密码" required>
+                            <div class="input-decoration"></div>
+                        </div>
+                        
+                        <button type="submit" class="medieval-button primary">
+                            <span class="button-text">开启征程</span>
+                            <div class="button-glow"></div>
+                        </button>
+                        
+                        <div class="form-links">
+                            <a href="#register" class="medieval-link">成为新骑士</a>
+                            <a href="#forgot" class="medieval-link">遗失符文？</a>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="background-elements">
+                    <div class="castle-silhouette"></div>
+                    <div class="floating-particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="dashboard-page" class="page">
+            <!-- 仪表板内容 -->
+        </div>
+    </div>
+    
+    <script src="scripts/main.js"></script>
+</body>
+</html>

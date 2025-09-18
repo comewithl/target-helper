@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骑士大厅 - 仪表板</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div id="dashboard-app">
+        <!-- 顶部导航城墙 -->
+        <header class="castle-header">
+            <div class="header-fortress">
+                <div class="castle-banner">
+                    <div class="banner-pole"></div>
+                    <div class="banner-flag">
+                        <span class="flag-emblem">👑</span>
+                    </div>
+                </div>
+                
+                <nav class="castle-nav">
+                    <div class="nav-tower active" data-page="dashboard">
+                        <div class="tower-icon">🏰</div>
+                        <span>主城</span>
+                    </div>
+                    <div class="nav-tower" data-page="goals">
+                        <div class="tower-icon">📜</div>
+                        <span>征程</span>
+                    </div>
+                    <div class="nav-tower" data-page="tasks">
+                        <div class="tower-icon">⚔️</div>
+                        <span>任务</span>
+                    </div>
+                    <div class="nav-tower" data-page="guild">
+                        <div class="tower-icon">🛡️</div>
+                        <span>公会</span>
+                    </div>
+                </nav>
+                
+                <div class="knight-profile">
+                    <div class="knight-avatar">
+                        <div class="avatar-border">
+                            <img src="https://via.placeholder.com/50x50/D4AF37/3E2723?text=K" alt="骑士头像" class="avatar-img">
+                        </div>
+                        <div class="level-badge">15</div>
+                    </div>
+                    <div class="knight-info">
+                        <div class="knight-name">勇者骑士</div>
+                        <div class="knight-title">目标征服者</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="castle-main">
+            <div class="throne-room">
+                <!-- 左侧状态面板 -->
+                <aside class="status-panel">
+                    <div class="panel-scroll">
+                        <h2 class="panel-title">骑士状态</h2>
+                        
+                        <!-- 等级和经验 -->
+                        <div class="status-card">
+                            <div class="card-header">
+                                <h3>等级进度</h3>
+                                <div class="level-display">Lv.15</div>
+                            </div>
+                            <div class="experience-bar">
+                                <div class="exp-fill" style="width: 75%">
+                                    <div class="exp-glow"></div>
+                                </div>
+                                <div class="exp-text">2,250 / 3,000 XP</div>
+                            </div>
+                        </div>
+
+                        <!-- 连续天数 -->
+                        <div class="status-card">
+                            <div class="card-header">
+                                <h3>征程连续</h3>
+                                <div class="streak-flame">🔥</div>
+                            </div>
+                            <div class="streak-counter">
+                                <div class="streak-number">23</div>
+                                <div class="streak-text">天</div>
+                            </div>
+                        </div>
+
+                        <!-- 今日任务概览 -->
+                        <div class="status-card">
+                            <div class="card-header">
+                                <h3>今日征程</h3>
+                            </div>
+                            <div class="daily-progress">
+                                <div class="progress-ring">
+                                    <div class="ring-progress" data-progress="70"></div>
+                                    <div class="ring-center">
+                                        <span class="progress-text">7/10</span>
+                                    </div>
+                                </div>
+                                <div class="progress-label">任务完成</div>
+                            </div>
+                        </div>
+
+                        <!-- 荣誉徽章 -->
+                        <div class="status-card">
+                            <div class="card-header">
+                                <h3>荣誉徽章</h3>
+                            </div>
+                            <div class="badge-collection">
+                                <div class="honor-badge earned" title="目标达成者">🏆</div>
+                                <div class="honor-badge earned" title="坚持者">⭐</div>
+                                <div class="honor-badge earned" title="团队合作">🤝</div>
+                                <div class="honor-badge locked" title="传奇骑士">🗡️</div>
+                                <div class="honor-badge locked" title="智慧者">📚</div>
+                                <div class="honor-badge locked" title="领导者">👑</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 中央内容区 -->
+                <section class="main-content">
+                    <div class="welcome-banner">
+                        <h1 class="welcome-title">欢迎回来，勇者！</h1>
+                        <p class="welcome-subtitle">您的征程正在顺利进行</p>
+                    </div>
+
+                    <!-- 活跃目标 -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">活跃征程</h2>
+                            <button class="medieval-button small">查看全部</button>
+                        </div>
+                        
+                        <div class="goals-grid">
+                            <div class="goal-card">
+                                <div class="goal-banner health">
+                                    <div class="goal-icon">💪</div>
+                                    <div class="goal-category">健康</div>
+                                </div>
+                                <div class="goal-content">
+                                    <h3 class="goal-title">30天健身挑战</h3>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 60%"></div>
+                                        </div>
+                                        <span class="progress-text">18/30 天</span>
+                                    </div>
+                                    <div class="goal-deadline">剩余 12 天</div>
+                                </div>
+                            </div>
+
+                            <div class="goal-card">
+                                <div class="goal-banner education">
+                                    <div class="goal-icon">📚</div>
+                                    <div class="goal-category">学习</div>
+                                </div>
+                                <div class="goal-content">
+                                    <h3 class="goal-title">掌握TypeScript</h3>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span class="progress-text">75% 完成</span>
+                                    </div>
+                                    <div class="goal-deadline">剩余 45 天</div>
+                                </div>
+                            </div>
+
+                            <div class="goal-card">
+                                <div class="goal-banner career">
+                                    <div class="goal-icon">💼</div>
+                                    <div class="goal-category">职业</div>
+                                </div>
+                                <div class="goal-content">
+                                    <h3 class="goal-title">晋升高级工程师</h3>
+                                    <div class="goal-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 40%"></div>
+                                        </div>
+                                        <span class="progress-text">2/5 里程碑</span>
+                                    </div>
+                                    <div class="goal-deadline">剩余 120 天</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 今日任务 -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2 class="section-title">今日任务</h2>
+                            <button class="medieval-button small">添加任务</button>
+                        </div>
+                        
+                        <div class="tasks-list">
+                            <div class="task-item completed">
+                                <div class="task-checkbox">✅</div>
+                                <div class="task-content">
+                                    <div class="task-title">晨间锻炼 30 分钟</div>
+                                    <div class="task-meta">健身挑战 • +50 经验</div>
+                                </div>
+                                <div class="task-reward">+50 XP</div>
+                            </div>
+
+                            <div class="task-item">
+                                <div class="task-checkbox">⭕</div>
+                                <div class="task-content">
+                                    <div class="task-title">学习 TypeScript 泛型</div>
+                                    <div class="task-meta">编程学习 • +75 经验</div>
+                                </div>
+                                <div class="task-reward">+75 XP</div>
+                            </div>
+
+                            <div class="task-item">
+                                <div class="task-checkbox">⭕</div>
+                                <div class="task-content">
+                                    <div class="task-title">完成项目代码审查</div>
+                                    <div class="task-meta">职业发展 • +100 经验</div>
+                                </div>
+                                <div class="task-reward">+100 XP</div>
+                            </div>
+
+                            <div class="task-item urgent">
+                                <div class="task-checkbox">⭕</div>
+                                <div class="task-content">
+                                    <div class="task-title">准备技术分享演讲</div>
+                                    <div class="task-meta">职业发展 • +150 经验 • 截止今日</div>
+                                </div>
+                                <div class="task-reward">+150 XP</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 右侧快捷面板 -->
+                <aside class="quick-actions">
+                    <div class="panel-scroll">
+                        <h2 class="panel-title">快速行动</h2>
+                        
+                        <button class="action-button primary">
+                            <div class="button-icon">🎯</div>
+                            <div class="button-text">
+                                <div class="button-title">新征程</div>
+                                <div class="button-subtitle">设定新目标</div>
+                            </div>
+                        </button>
+
+                        <button class="action-button">
+                            <div class="button-icon">⚔️</div>
+                            <div class="button-text">
+                                <div class="button-title">AI助手</div>
+                                <div class="button-subtitle">获取任务建议</div>
+                            </div>
+                        </button>
+
+                        <button class="action-button">
+                            <div class="button-icon">👥</div>
+                            <div class="button-text">
+                                <div class="button-title">寻找伙伴</div>
+                                <div class="button-subtitle">加入公会</div>
+                            </div>
+                        </button>
+
+                        <!-- 最近活动 -->
+                        <div class="recent-activity">
+                            <h3 class="activity-title">最近动态</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏆</div>
+                                    <div class="activity-text">
+                                        <div class="activity-desc">获得"坚持者"徽章</div>
+                                        <div class="activity-time">2小时前</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">📈</div>
+                                    <div class="activity-text">
+                                        <div class="activity-desc">等级提升至 15 级</div>
+                                        <div class="activity-time">昨天</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">✅</div>
+                                    <div class="activity-text">
+                                        <div class="activity-desc">完成健身任务</div>
+                                        <div class="activity-time">3小时前</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

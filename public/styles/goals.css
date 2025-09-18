@@ -1,0 +1,772 @@
+/* ============================
+   目标管理 - 卷轴风格样式
+   ============================ */
+
+.goals-body {
+    background: 
+        linear-gradient(135deg, var(--deep-brown) 0%, #2c1810 50%, var(--leather-brown) 100%),
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(205, 127, 50, 0.1) 0%, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================
+   卷轴顶部导航
+   ============================ */
+
+.scroll-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: linear-gradient(180deg, 
+        rgba(62, 39, 35, 0.95) 0%, 
+        rgba(93, 64, 55, 0.9) 100%);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+.header-scroll {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 2rem;
+}
+
+.scroll-title h1 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.scroll-title p {
+    font-size: 0.9rem;
+    color: var(--bronze);
+    margin: 0.2rem 0 0 0;
+    font-style: italic;
+}
+
+.scroll-nav {
+    display: flex;
+    background: rgba(62, 39, 35, 0.8);
+    border-radius: 25px;
+    padding: 0.3rem;
+    border: 2px solid var(--bronze);
+}
+
+.nav-tab {
+    padding: 0.6rem 1.2rem;
+    background: transparent;
+    border: none;
+    color: var(--parchment);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.nav-tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--bronze));
+    color: var(--deep-brown);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
+}
+
+.nav-tab:hover:not(.active) {
+    background: rgba(212, 175, 55, 0.2);
+    color: var(--gold);
+}
+
+.create-goal-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--bronze));
+    border: none;
+    border-radius: 25px;
+    color: var(--deep-brown);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.create-goal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    background: linear-gradient(135deg, var(--bronze), var(--gold));
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+/* ============================
+   主内容区域
+   ============================ */
+
+.scroll-main {
+    margin-top: 120px;
+    padding: 2rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.parchment-container {
+    position: relative;
+    min-height: calc(100vh - 160px);
+}
+
+/* ============================
+   目标创建面板
+   ============================ */
+
+.creation-scroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+}
+
+.creation-scroll.hidden {
+    display: none;
+}
+
+.scroll-paper {
+    background: 
+        linear-gradient(145deg, var(--parchment) 0%, var(--dark-parchment) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="paper" patternUnits="userSpaceOnUse" width="100" height="100"><rect width="100" height="100" fill="%23F5F5DC"/><path d="M0 20h100M0 40h100M0 60h100M0 80h100" stroke="%23E8E8CC" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23paper)"/></svg>');
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    overflow-y: auto;
+    position: relative;
+}
+
+.scroll-paper::before,
+.scroll-paper::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    width: 8px;
+    height: 8px;
+    background: var(--bronze);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-paper::before {
+    top: 20px;
+}
+
+.scroll-paper::after {
+    bottom: 20px;
+}
+
+.paper-content {
+    padding: 2.5rem;
+    color: var(--deep-brown);
+}
+
+.creation-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    color: var(--deep-brown);
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(212, 175, 55, 0.3);
+}
+
+/* 表单样式 */
+.goal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .input-group.half {
+    flex: 1;
+}
+
+.medieval-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--deep-brown);
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid var(--bronze);
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.medieval-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.medieval-select {
+    width: 100%;
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--deep-brown);
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid var(--bronze);
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.medieval-select:focus {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--bronze);
+}
+
+.medieval-button.secondary {
+    background: linear-gradient(145deg, var(--stone-gray), var(--dark-stone));
+    color: var(--parchment);
+}
+
+/* ============================
+   目标网格布局
+   ============================ */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+/* ============================
+   目标卷轴样式
+   ============================ */
+
+.goal-scroll {
+    perspective: 1000px;
+    margin-bottom: 2rem;
+}
+
+.scroll-roll {
+    background: linear-gradient(145deg, var(--parchment) 0%, #f0f0d8 100%);
+    border-radius: 15px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+    border: 3px solid var(--gold);
+    overflow: hidden;
+    position: relative;
+}
+
+.goal-scroll:hover .scroll-roll {
+    transform: rotateX(2deg) translateY(-8px);
+    box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* 卷轴装饰 */
+.scroll-top,
+.scroll-bottom {
+    height: 15px;
+    background: linear-gradient(90deg, var(--bronze) 0%, var(--gold) 50%, var(--bronze) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-top::before,
+.scroll-bottom::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--deep-brown) 50%, transparent 100%);
+    transform: translateY(-50%);
+}
+
+.scroll-content {
+    padding: 1.8rem;
+    background: 
+        linear-gradient(145deg, var(--parchment) 0%, #f8f8e8 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><defs><pattern id="parchment" patternUnits="userSpaceOnUse" width="60" height="60"><rect width="60" height="60" fill="%23F5F5DC"/><circle cx="10" cy="10" r="0.5" fill="%23E8E8CC" opacity="0.3"/><circle cx="50" cy="30" r="0.8" fill="%23E8E8CC" opacity="0.2"/><circle cx="30" cy="50" r="0.6" fill="%23E8E8CC" opacity="0.25"/></pattern></defs><rect width="60" height="60" fill="url(%23parchment)"/></svg>');
+    color: var(--deep-brown);
+    position: relative;
+}
+
+.scroll-content::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, 
+        transparent 0%, 
+        rgba(205, 127, 50, 0.3) 10%, 
+        rgba(205, 127, 50, 0.3) 90%, 
+        transparent 100%);
+}
+
+/* 目标头部 */
+.goal-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-left: 15px;
+}
+
+.goal-emblem {
+    font-size: 2.5rem;
+    margin-right: 1rem;
+    padding: 0.5rem;
+    background: rgba(212, 175, 55, 0.2);
+    border-radius: 15px;
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    height: 60px;
+}
+
+.goal-info {
+    flex: 1;
+}
+
+.goal-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    margin: 0 0 0.3rem 0;
+    font-family: var(--font-title);
+}
+
+.goal-category {
+    font-size: 0.9rem;
+    color: var(--bronze);
+    font-weight: 600;
+    font-style: italic;
+}
+
+.goal-status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid;
+}
+
+.goal-status.active {
+    background: linear-gradient(135deg, rgba(34, 139, 34, 0.2), rgba(45, 90, 45, 0.2));
+    color: var(--forest-green);
+    border-color: var(--forest-green);
+}
+
+.goal-status.completed {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(205, 127, 50, 0.2));
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+/* 目标描述 */
+.goal-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--leather-brown);
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    border-left: 4px solid var(--bronze);
+    font-style: italic;
+}
+
+/* 进度条 */
+.goal-progress {
+    margin-bottom: 1.5rem;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.progress-percentage {
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.progress-bar {
+    height: 12px;
+    background: rgba(62, 39, 35, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--bronze);
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar.completed {
+    border-color: var(--gold);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--bronze), var(--gold));
+    border-radius: 8px;
+    position: relative;
+    transition: width 1s ease;
+}
+
+.progress-sparkle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.6) 50%, 
+        transparent 100%);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--leather-brown);
+}
+
+.remaining {
+    color: var(--bronze);
+    font-weight: 600;
+}
+
+.completed-text {
+    color: var(--gold);
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+}
+
+/* 里程碑 */
+.goal-milestones {
+    margin-bottom: 1.5rem;
+}
+
+.goal-milestones h4 {
+    font-size: 1rem;
+    color: var(--deep-brown);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.milestone {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.milestone.completed {
+    background: rgba(34, 139, 34, 0.2);
+    border-left: 4px solid var(--forest-green);
+}
+
+.milestone.current {
+    background: rgba(212, 175, 55, 0.2);
+    border-left: 4px solid var(--gold);
+    font-weight: 600;
+    animation: currentGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes currentGlow {
+    0% { box-shadow: none; }
+    100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+}
+
+.milestone-icon {
+    font-size: 1.2rem;
+    min-width: 24px;
+    text-align: center;
+}
+
+.milestone span {
+    font-size: 0.9rem;
+    color: var(--leather-brown);
+}
+
+/* 完成徽章 */
+.completion-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(205, 127, 50, 0.3));
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.badge-icon {
+    font-size: 2rem;
+    animation: badgeSpin 3s ease-in-out infinite;
+}
+
+@keyframes badgeSpin {
+    0%, 90% { transform: rotate(0deg); }
+    95% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.badge-title {
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+.badge-date {
+    font-size: 0.9rem;
+    color: var(--bronze);
+    font-style: italic;
+}
+
+/* 操作按钮 */
+.goal-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 0.6rem 1.2rem;
+    border: 2px solid;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--gold), var(--bronze));
+    color: var(--deep-brown);
+    border-color: var(--gold);
+}
+
+.action-btn.primary:hover {
+    background: linear-gradient(135deg, var(--bronze), var(--gold));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.action-btn.secondary {
+    background: transparent;
+    color: var(--bronze);
+    border-color: var(--bronze);
+}
+
+.action-btn.secondary:hover {
+    background: rgba(205, 127, 50, 0.1);
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.action-btn.ai {
+    background: linear-gradient(135deg, var(--royal-blue), #1a2d6b);
+    color: white;
+    border-color: var(--royal-blue);
+}
+
+.action-btn.ai:hover {
+    background: linear-gradient(135deg, #1a2d6b, var(--royal-blue));
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+}
+
+/* 类别特殊样式 */
+.goal-scroll.health .goal-emblem {
+    background: rgba(34, 139, 34, 0.2);
+    border-color: var(--forest-green);
+}
+
+.goal-scroll.education .goal-emblem {
+    background: rgba(30, 58, 138, 0.2);
+    border-color: var(--royal-blue);
+}
+
+.goal-scroll.career .goal-emblem {
+    background: rgba(139, 0, 0, 0.2);
+    border-color: var(--deep-red);
+}
+
+.goal-scroll.personal .goal-emblem {
+    background: rgba(205, 127, 50, 0.2);
+    border-color: var(--bronze);
+}
+
+.goal-scroll.completed .scroll-roll {
+    background: linear-gradient(145deg, #f0f8f0 0%, #e8f4e8 100%);
+    border-color: var(--forest-green);
+}
+
+/* 空状态 */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--bronze);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* ============================
+   响应式设计
+   ============================ */
+
+@media (max-width: 1024px) {
+    .goals-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .header-scroll {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .scroll-nav {
+        order: 2;
+    }
+    
+    .create-goal-btn {
+        order: 3;
+    }
+}
+
+@media (max-width: 768px) {
+    .scroll-main {
+        padding: 1rem;
+        margin-top: 140px;
+    }
+    
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .goal-actions {
+        justify-content: center;
+    }
+    
+    .scroll-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .paper-content {
+        padding: 1.5rem;
+    }
+}

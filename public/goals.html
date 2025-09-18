@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>征程书卷 - 目标管理</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/goals.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+</head>
+<body class="goals-body">
+    <div id="goals-app">
+        <!-- 顶部导航 -->
+        <header class="scroll-header">
+            <div class="header-scroll">
+                <div class="scroll-title">
+                    <h1>征程书卷</h1>
+                    <p>记录您的英雄之路</p>
+                </div>
+                <nav class="scroll-nav">
+                    <button class="nav-tab active" data-tab="active">进行中</button>
+                    <button class="nav-tab" data-tab="completed">已完成</button>
+                    <button class="nav-tab" data-tab="draft">草稿</button>
+                    <button class="nav-tab" data-tab="all">全部</button>
+                </nav>
+                <button class="create-goal-btn">
+                    <span class="btn-icon">📜</span>
+                    <span>新征程</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="scroll-main">
+            <div class="parchment-container">
+                <!-- 目标创建面板 -->
+                <div id="create-panel" class="creation-scroll hidden">
+                    <div class="scroll-paper">
+                        <div class="paper-content">
+                            <h2 class="creation-title">书写新的征程</h2>
+                            
+                            <form class="goal-form">
+                                <div class="form-row">
+                                    <div class="input-group">
+                                        <label class="medieval-label">征程名称</label>
+                                        <input type="text" class="medieval-input" placeholder="为您的目标取个响亮的名字" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-group">
+                                        <label class="medieval-label">征程描述</label>
+                                        <textarea class="medieval-textarea" rows="4" placeholder="详细描述您要达成的目标..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-group half">
+                                        <label class="medieval-label">征程类别</label>
+                                        <select class="medieval-select">
+                                            <option value="health">健康 💪</option>
+                                            <option value="career">职业 💼</option>
+                                            <option value="education">学习 📚</option>
+                                            <option value="personal">个人 🎯</option>
+                                            <option value="financial">财务 💰</option>
+                                            <option value="creative">创作 🎨</option>
+                                            <option value="relationship">关系 👥</option>
+                                            <option value="spiritual">精神 🧘</option>
+                                        </select>
+                                    </div>
+                                    <div class="input-group half">
+                                        <label class="medieval-label">难度等级</label>
+                                        <select class="medieval-select">
+                                            <option value="easy">新手 ⭐</option>
+                                            <option value="medium">勇者 ⭐⭐</option>
+                                            <option value="hard">英雄 ⭐⭐⭐</option>
+                                            <option value="expert">传奇 ⭐⭐⭐⭐</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="input-group half">
+                                        <label class="medieval-label">开始日期</label>
+                                        <input type="date" class="medieval-input">
+                                    </div>
+                                    <div class="input-group half">
+                                        <label class="medieval-label">目标日期</label>
+                                        <input type="date" class="medieval-input">
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="medieval-button secondary" onclick="closeCreatePanel()">取消</button>
+                                    <button type="submit" class="medieval-button primary">开启征程</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 目标列表 -->
+                <div class="goals-collection">
+                    <!-- 进行中的目标 -->
+                    <div class="tab-content active" id="active-goals">
+                        <div class="goals-grid">
+                            <!-- 目标卷轴 1 -->
+                            <div class="goal-scroll health">
+                                <div class="scroll-roll">
+                                    <div class="scroll-top"></div>
+                                    <div class="scroll-content">
+                                        <div class="goal-header">
+                                            <div class="goal-emblem">💪</div>
+                                            <div class="goal-info">
+                                                <h3 class="goal-title">30天健身挑战</h3>
+                                                <div class="goal-category">健康征程</div>
+                                            </div>
+                                            <div class="goal-status active">进行中</div>
+                                        </div>
+                                        
+                                        <div class="goal-description">
+                                            通过每日30分钟的锻炼，在30天内建立健康的运动习惯，提升体能和精神状态。
+                                        </div>
+                                        
+                                        <div class="goal-progress">
+                                            <div class="progress-header">
+                                                <span>进度</span>
+                                                <span class="progress-percentage">60%</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 60%">
+                                                    <div class="progress-sparkle"></div>
+                                                </div>
+                                            </div>
+                                            <div class="progress-details">
+                                                <span>已完成: 18/30 天</span>
+                                                <span class="remaining">剩余 12 天</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-milestones">
+                                            <h4>里程碑</h4>
+                                            <div class="milestone-list">
+                                                <div class="milestone completed">
+                                                    <div class="milestone-icon">✅</div>
+                                                    <span>前10天坚持锻炼</span>
+                                                </div>
+                                                <div class="milestone current">
+                                                    <div class="milestone-icon">🎯</div>
+                                                    <span>达到20天里程碑</span>
+                                                </div>
+                                                <div class="milestone">
+                                                    <div class="milestone-icon">🏆</div>
+                                                    <span>完成30天挑战</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-actions">
+                                            <button class="action-btn primary">查看任务</button>
+                                            <button class="action-btn secondary">编辑</button>
+                                            <button class="action-btn ai">AI助手</button>
+                                        </div>
+                                    </div>
+                                    <div class="scroll-bottom"></div>
+                                </div>
+                            </div>
+
+                            <!-- 目标卷轴 2 -->
+                            <div class="goal-scroll education">
+                                <div class="scroll-roll">
+                                    <div class="scroll-top"></div>
+                                    <div class="scroll-content">
+                                        <div class="goal-header">
+                                            <div class="goal-emblem">📚</div>
+                                            <div class="goal-info">
+                                                <h3 class="goal-title">掌握TypeScript</h3>
+                                                <div class="goal-category">学习征程</div>
+                                            </div>
+                                            <div class="goal-status active">进行中</div>
+                                        </div>
+                                        
+                                        <div class="goal-description">
+                                            系统学习TypeScript语言，掌握类型系统、高级特性，能够在项目中熟练运用。
+                                        </div>
+                                        
+                                        <div class="goal-progress">
+                                            <div class="progress-header">
+                                                <span>进度</span>
+                                                <span class="progress-percentage">75%</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 75%">
+                                                    <div class="progress-sparkle"></div>
+                                                </div>
+                                            </div>
+                                            <div class="progress-details">
+                                                <span>章节完成: 12/16</span>
+                                                <span class="remaining">预计7天完成</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-milestones">
+                                            <h4>学习路径</h4>
+                                            <div class="milestone-list">
+                                                <div class="milestone completed">
+                                                    <div class="milestone-icon">✅</div>
+                                                    <span>基础语法掌握</span>
+                                                </div>
+                                                <div class="milestone completed">
+                                                    <div class="milestone-icon">✅</div>
+                                                    <span>接口和类型定义</span>
+                                                </div>
+                                                <div class="milestone current">
+                                                    <div class="milestone-icon">🎯</div>
+                                                    <span>泛型和高级类型</span>
+                                                </div>
+                                                <div class="milestone">
+                                                    <div class="milestone-icon">🏆</div>
+                                                    <span>实战项目应用</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-actions">
+                                            <button class="action-btn primary">查看任务</button>
+                                            <button class="action-btn secondary">编辑</button>
+                                            <button class="action-btn ai">AI助手</button>
+                                        </div>
+                                    </div>
+                                    <div class="scroll-bottom"></div>
+                                </div>
+                            </div>
+
+                            <!-- 目标卷轴 3 -->
+                            <div class="goal-scroll career">
+                                <div class="scroll-roll">
+                                    <div class="scroll-top"></div>
+                                    <div class="scroll-content">
+                                        <div class="goal-header">
+                                            <div class="goal-emblem">💼</div>
+                                            <div class="goal-info">
+                                                <h3 class="goal-title">晋升高级工程师</h3>
+                                                <div class="goal-category">职业征程</div>
+                                            </div>
+                                            <div class="goal-status active">进行中</div>
+                                        </div>
+                                        
+                                        <div class="goal-description">
+                                            通过提升技术能力、领导力和项目经验，在6个月内获得高级工程师职位晋升。
+                                        </div>
+                                        
+                                        <div class="goal-progress">
+                                            <div class="progress-header">
+                                                <span>进度</span>
+                                                <span class="progress-percentage">40%</span>
+                                            </div>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 40%">
+                                                    <div class="progress-sparkle"></div>
+                                                </div>
+                                            </div>
+                                            <div class="progress-details">
+                                                <span>里程碑: 2/5 完成</span>
+                                                <span class="remaining">剩余 120 天</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-milestones">
+                                            <h4>晋升路径</h4>
+                                            <div class="milestone-list">
+                                                <div class="milestone completed">
+                                                    <div class="milestone-icon">✅</div>
+                                                    <span>完成技能评估</span>
+                                                </div>
+                                                <div class="milestone completed">
+                                                    <div class="milestone-icon">✅</div>
+                                                    <span>领导关键项目</span>
+                                                </div>
+                                                <div class="milestone current">
+                                                    <div class="milestone-icon">🎯</div>
+                                                    <span>导师指导新人</span>
+                                                </div>
+                                                <div class="milestone">
+                                                    <div class="milestone-icon">📊</div>
+                                                    <span>技术分享演讲</span>
+                                                </div>
+                                                <div class="milestone">
+                                                    <div class="milestone-icon">🏆</div>
+                                                    <span>正式晋升评审</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="goal-actions">
+                                            <button class="action-btn primary">查看任务</button>
+                                            <button class="action-btn secondary">编辑</button>
+                                            <button class="action-btn ai">AI助手</button>
+                                        </div>
+                                    </div>
+                                    <div class="scroll-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 已完成的目标 -->
+                    <div class="tab-content" id="completed-goals">
+                        <div class="goals-grid">
+                            <div class="goal-scroll personal completed">
+                                <div class="scroll-roll">
+                                    <div class="scroll-top"></div>
+                                    <div class="scroll-content">
+                                        <div class="goal-header">
+                                            <div class="goal-emblem">📖</div>
+                                            <div class="goal-info">
+                                                <h3 class="goal-title">阅读12本书</h3>
+                                                <div class="goal-category">个人成长</div>
+                                            </div>
+                                            <div class="goal-status completed">已完成</div>
+                                        </div>
+                                        
+                                        <div class="goal-description">
+                                            在一年内阅读12本不同领域的书籍，拓展知识面和思维方式。
+                                        </div>
+                                        
+                                        <div class="goal-progress">
+                                            <div class="progress-header">
+                                                <span>进度</span>
+                                                <span class="progress-percentage">100%</span>
+                                            </div>
+                                            <div class="progress-bar completed">
+                                                <div class="progress-fill" style="width: 100%">
+                                                    <div class="progress-sparkle"></div>
+                                                </div>
+                                            </div>
+                                            <div class="progress-details">
+                                                <span class="completed-text">🎉 征程完成！获得 500 经验</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="completion-badge">
+                                            <div class="badge-icon">🏆</div>
+                                            <div class="badge-text">
+                                                <div class="badge-title">征程完成</div>
+                                                <div class="badge-date">2024年11月15日</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="scroll-bottom"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 草稿目标 -->
+                    <div class="tab-content" id="draft-goals">
+                        <div class="empty-state">
+                            <div class="empty-icon">📜</div>
+                            <h3>暂无草稿</h3>
+                            <p>所有构思都已化为行动</p>
+                        </div>
+                    </div>
+
+                    <!-- 全部目标 -->
+                    <div class="tab-content" id="all-goals">
+                        <!-- 这里会显示所有目标 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/goals.js"></script>
+</body>
+</html>

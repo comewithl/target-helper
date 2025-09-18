@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ff14-gold: 200, 155, 60;
+    --ff14-dark: 10, 10, 11;
+    --ff14-border: 200, 155, 60;
+  }
+
+  * {
+    @apply border-ff14-borderDark;
+  }
+
+  body {
+    @apply bg-ff14-bgDark text-ff14-textPrimary;
+    font-family: 'Crimson Text', Georgia, serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', Georgia, serif;
+    @apply text-ff14-gold font-semibold;
+  }
+  
+}
+
+@layer components {
+  /* FF14 风格边框装饰 */
+  .ff14-border {
+    @apply relative;
+  }
+
+  .ff14-border::before {
+    content: '';
+    @apply absolute inset-0 border-2 border-ff14-borderGold rounded-lg;
+    background: linear-gradient(45deg, transparent 30%, rgba(200, 155, 60, 0.1) 50%, transparent 70%);
+  }
+
+  .ff14-border::after {
+    content: '';
+    @apply absolute -inset-[2px] rounded-lg;
+    background: linear-gradient(45deg, 
+      transparent 0%, 
+      rgba(200, 155, 60, 0.3) 45%, 
+      rgba(200, 155, 60, 0.5) 50%, 
+      rgba(200, 155, 60, 0.3) 55%, 
+      transparent 100%);
+    animation: ff14-shine 3s ease-in-out infinite;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    padding: 2px;
+  }
+
+  /* 装饰角 */
+  .ff14-corner-decoration {
+    @apply absolute w-6 h-6;
+    border-color: #C89B3C;
+  }
+
+  .ff14-corner-decoration.top-left {
+    @apply top-0 left-0 border-t-2 border-l-2;
+  }
+
+  .ff14-corner-decoration.top-right {
+    @apply top-0 right-0 border-t-2 border-r-2;
+  }
+
+  .ff14-corner-decoration.bottom-left {
+    @apply bottom-0 left-0 border-b-2 border-l-2;
+  }
+
+  .ff14-corner-decoration.bottom-right {
+    @apply bottom-0 right-0 border-b-2 border-r-2;
+  }
+
+  /* 卡片样式 */
+  .ff14-card {
+    @apply bg-ff14-bgCard border border-ff14-borderDark rounded-lg p-6 relative overflow-hidden;
+    background: 
+      linear-gradient(145deg, #1E1E23 0%, #1A1A1D 100%),
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C89B3C' fill-opacity='0.02'%3E%3Cpolygon points='50,0 61,39 100,39 68,61 79,100 50,78 21,100 32,61 0,39 39,39'/%3E%3C/g%3E%3C/svg%3E");
+    box-shadow: 
+      0 0 20px rgba(200, 155, 60, 0.1),
+      inset 0 1px 0 rgba(200, 155, 60, 0.1);
+  }
+
+  /* 按钮基础样式 */
+  .ff14-button {
+    @apply relative px-6 py-3 font-ff14 font-semibold tracking-wide transition-all duration-300;
+    @apply bg-gradient-to-br from-ff14-gold to-ff14-darkGold text-ff14-bgDark;
+    @apply border border-ff14-gold rounded-md overflow-hidden;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .ff14-button::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-transparent;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .ff14-button:hover::before {
+    transform: translateY(0);
+  }
+
+  .ff14-button:hover {
+    @apply shadow-ff14-glow;
+    transform: translateY(-2px);
+  }
+
+  /* 输入框样式 */
+  .ff14-input {
+    @apply w-full px-4 py-3 bg-ff14-bgLight border border-ff14-borderDark rounded-md;
+    @apply text-ff14-textPrimary placeholder-ff14-textMuted;
+    @apply focus:outline-none focus:border-ff14-gold focus:shadow-ff14;
+    @apply transition-all duration-300;
+  }
+
+  /* 进度条样式 */
+  .ff14-progress {
+    @apply relative h-6 bg-ff14-bgLight rounded-full overflow-hidden;
+    @apply border border-ff14-borderDark;
+  }
+
+  .ff14-progress-bar {
+    @apply h-full bg-gradient-to-r from-ff14-gold to-ff14-lightGold;
+    @apply relative overflow-hidden;
+  }
+
+  .ff14-progress-bar::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 255, 255, 0.3) 50%, 
+      transparent 100%);
+    animation: ff14-shimmer 2s ease-in-out infinite;
+  }
+
+  /* 标题装饰 */
+  .ff14-title {
+    @apply relative inline-block;
+  }
+
+  .ff14-title::before,
+  .ff14-title::after {
+    content: '';
+    @apply absolute top-1/2 w-12 h-[1px] bg-gradient-to-r from-transparent to-ff14-gold;
+  }
+
+  .ff14-title::before {
+    @apply right-full mr-4;
+    background: linear-gradient(to right, transparent, #C89B3C);
+  }
+
+  .ff14-title::after {
+    @apply left-full ml-4;
+    background: linear-gradient(to left, transparent, #C89B3C);
+  }
+}
+
+@layer utilities {
+  /* 动画 */
+  @keyframes ff14-shine {
+    0%, 100% {
+      transform: translateX(-100%);
+    }
+    50% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes ff14-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* 发光效果 */
+  .ff14-glow {
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.4));
+  }
+
+  /* 文字阴影 */
+  .ff14-text-shadow {
+    text-shadow: 
+      0 0 10px rgba(200, 155, 60, 0.5),
+      0 0 20px rgba(200, 155, 60, 0.3);
+  }
+}
